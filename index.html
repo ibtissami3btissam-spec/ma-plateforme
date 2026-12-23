@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCorrect AI — Enseignement primaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">E</span>
+        <span>
+          <b>EduCorrect AI</b>
+          <small>Plateforme intelligente d'évaluation</small>
+        </span>
+      </a>
+      <span class="demo-pill">ENSEIGNEMENT PRIMAIRE</span>
+    </header>
+
+    <main>
+      <!-- CONNEXION -->
+      <section id="loginView" class="login-wrap">
+        <div class="login-intro">
+          <span class="eyebrow">ESPACE ENSEIGNANT</span>
+          <h1>Bienvenue sur EduCorrect AI</h1>
+          <p>Corriger avec méthode. Accompagner chaque élève.</p>
+        </div>
+
+        <form id="loginForm" class="card login-card">
+          <h2>Connexion</h2>
+          <p class="subtle">Accédez à votre espace pédagogique.</p>
+
+          <label>
+            Nom et prénom
+            <input id="teacherName" required placeholder="Ex. Sara El Amrani">
+          </label>
+
+          <label>
+            Code Massar (démo)
+            <input id="massarCode" required placeholder="Code fictif pour la démonstration">
+          </label>
+
+          <p class="hint">
+            Cette première version utilise une connexion de démonstration.
+            N'entrez pas votre véritable Code Massar.
+          </p>
+
+          <button class="btn primary full">
+            Accéder à la plateforme →
+          </button>
+          <p id="loginError" class="error hidden"></p>
+        </form>
+      </section>
+
+      <!-- TABLEAU DE BORD -->
+      <section id="appView" class="hidden">
+
+        <div class="welcome card blue-banner">
+          <div>
+            <span class="eyebrow light">TABLEAU DE BORD</span>
+            <h1>Bonjour, <span id="teacherLabel"></span></h1>
+            <p>Votre espace de correction et de suivi pédagogique.</p>
+          </div>
+          <button id="logoutBtn" class="btn outline-light">
+            Déconnexion
+          </button>
+        </div>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="dashboard">Vue générale</button>
+          <button class="tab" data-tab="correction">Correction Gemini</button>
+          <button class="tab" data-tab="students">Profils élèves</button>
+          <button class="tab" data-tab="results">Résultats</button>
+        </nav>
+
+        <!-- ACCUEIL -->
+        <section id="dashboardTab" class="tab-panel">
+          <div class="stats">
+            <article class="card stat">
+              <span>Copies analysées</span>
+              <b id="statCopies">0</b>
+            </article>
+            <article class="card stat">
+              <span>À valider</span>
+              <b id="statPending">0</b>
+            </article>
+            <article class="card stat">
+              <span>Notes validées</span>
+              <b id="statApproved">0</b>
+            </article>
+            <article class="card stat">
+              <span>Profils élèves</span>
+              <b id="statStudents">0</b>
+            </article>
+          </div>
+
+          <div class="grid-two">
+            <article class="card feature">
+              <div class="feature-icon">✍️</div>
+              <h3>Correction intelligente</h3>
+              <p>
+                Analyse des copies, comparaison au corrigé et proposition
+                d'une note sur 10.
+              </p>
+              <button class="btn primary" data-open="correction">
+                Préparer une correction
+              </button>
+            </article>
+
+            <article class="card feature">
+              <div class="feature-icon">🎓</div>
+              <h3>Suivi individuel</h3>
+              <p>
+                Repérer les besoins pédagogiques à partir
+                d'observations vérifiables.
+              </p>
+              <button class="btn secondary" data-open="students">
+                Voir les profils
+              </button>
+            </article>
+          </div>
+
+          <div class="notice">
+            <b>Important :</b>
+            Gemini propose une correction et une note.
+            L'enseignant doit vérifier la copie et autoriser explicitement
+            toute note finale.
+          </div>
+        </section>
+
+        <!-- CORRECTION -->
+        <section id="correctionTab" class="tab-panel hidden">
+          <div class="section-heading">
+            <div>
+              <h2>Correction des copies</h2>
+              <p>Importez la copie et le corrigé de référence.</p>
+            </div>
+            <span class="score-pill">BARÈME /10</span>
+          </div>
+
+          <form id="correctionForm" class="card form-card">
+            <div class="form-grid">
+
+              <label>
+                Nom de l'élève
+                <input name="studentName" required placeholder="Nom et prénom">
+              </label>
+
+              <label>
+                Niveau scolaire
+                <select name="gradeLevel">
+                  <option>1ère année primaire</option>
+                  <option>2ème année primaire</option>
+                  <option>3ème année primaire</option>
+                  <option>4ème année primaire</option>
+                  <option>5ème année primaire</option>
+                  <option>6ème année primaire</option>
+                </select>
+              </label>
+
+              <label>
+                Matière
+                <select name="subject">
+                  <option>Français</option>
+                  <option>اللغة العربية</option>
+                  <option>Mathématiques</option>
+                  <option>Activités scientifiques</option>
+                  <option>Éducation islamique</option>
+                  <option>Éducation artistique</option>
+                  <option>Langue amazighe</option>
+                </select>
+              </label>
+
+              <label>
+                Barème maximal
+                <input name="maxPoints" type="number" min="1" max="10"
+                  step="0.5" value="10" required>
+              </label>
+            </div>
+
+            <label>
+              Copie de l'élève (PDF, JPG, PNG, WEBP)
+              <input name="studentCopy" type="file"
+                accept=".pdf,.jpg,.jpeg,.png,.webp" required>
+            </label>
+
+            <label>
+              Corrigé de référence (fichier facultatif)
+              <input name="referenceFile" type="file"
+                accept=".pdf,.jpg,.jpeg,.png,.webp">
+            </label>
+
+            <label>
+              Ou collez le corrigé ici
+              <textarea name="referenceText" rows="4"
+                placeholder="Réponse attendue, étapes de résolution..."></textarea>
+            </label>
+
+            <label>
+              Barème détaillé / critères
+              <textarea name="rubric" rows="3"
+                placeholder="Ex. Q1 : 2 points pour la méthode, 1 point pour le résultat..."></textarea>
+            </label>
+
+            <label>
+              Consignes de l'enseignant
+              <textarea name="teacherInstructions" rows="2"
+                placeholder="Ex. Accepter toute méthode de calcul correcte."></textarea>
+            </label>
+
+            <button id="analyzeBtn" class="btn primary" type="submit">
+              ✦ Analyser avec Gemini
+            </button>
+
+            <p id="correctionStatus" class="status" aria-live="polite"></p>
+          </form>
+
+          <div id="analysisResult" class="hidden"></div>
+        </section>
+
+        <!-- PROFILS DES ÉLÈVES -->
+        <section id="studentsTab" class="tab-panel hidden">
+          <div class="section-heading">
+            <div>
+              <h2>Profils pédagogiques individuels</h2>
+              <p>
+                Des observations factuelles pour mieux accompagner chaque élève.
+              </p>
+            </div>
+          </div>
+
+          <form id="profileForm" class="card form-card">
+            <div class="form-grid">
+              <label>
+                Nom de l'élève
+                <input name="name" required>
+              </label>
+
+              <label>
+                Classe
+                <select name="level">
+                  <option>1ère année primaire</option>
+                  <option>2ème année primaire</option>
+                  <option>3ème année primaire</option>
+                  <option>4ème année primaire</option>
+                  <option>5ème année primaire</option>
+                  <option>6ème année primaire</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="label-title">
+              Observations constatées
+            </p>
+
+            <div class="checks">
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Réponses souvent incomplètes">
+                Réponses souvent incomplètes
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Difficulté à comprendre les consignes">
+                Difficulté à comprendre les consignes
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Difficulté à organiser les idées">
+                Difficulté à organiser les idées
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Difficulté à formuler les réponses par écrit">
+                Difficulté à formuler les réponses par écrit
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Étapes de raisonnement manquantes">
+                Étapes de raisonnement manquantes
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Oublis répétés dans les exercices">
+                Oublis répétés dans les exercices
+              </label>
+
+              <label class="check">
+                <input type="checkbox" name="observations"
+                  value="Écriture difficile à déchiffrer">
+                Écriture difficile à déchiffrer
+              </label>
+            </div>
+
+            <label>
+              Notes de l'enseignant
+              <textarea name="notes" rows="3"
+                placeholder="Décrire le contexte et les exemples observés..."></textarea>
+            </label>
+
+            <label>
+              Fréquence
+              <select name="frequency">
+                <option>Observée une seule fois</option>
+                <option>Observée dans plusieurs travaux</option>
+                <option>Observée régulièrement</option>
+              </select>
+            </label>
+
+            <button class="btn primary">Créer le profil</button>
+          </form>
+
+          <div id="profilesList" class="stack-list"></div>
+
+          <div class="notice warning">
+            <b>Prudence :</b>
+            ces observations ne constituent pas un diagnostic médical
+            ou psychologique. Une copie isolée ne permet pas de conclure
+            à un trouble de l'attention ou de l'écriture.
+          </div>
+        </section>
+
+        <!-- RÉSULTATS -->
+        <section id="resultsTab" class="tab-panel hidden">
+          <div class="section-heading">
+            <div>
+              <h2>Résultats et validation</h2>
+              <p>
+                Les notes proposées attendent l'autorisation de l'enseignant.
+              </p>
+            </div>
+          </div>
+
+          <div id="pendingResults" class="stack-list"></div>
+
+          <h3 class="subheading">Notes finales autorisées</h3>
+
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Élève</th>
+                  <th>Matière</th>
+                  <th>Note</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="approvedResults">
+                <tr>
+                  <td colspan="4">Aucune note validée.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <footer>
+      EduCorrect AI · Prototype de développement ·
+      L'enseignant conserve la décision finale.
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
